@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Arif Zulqurnain - Interactive Portfolio</title>
+    
+    <!-- Link to Tailwind CSS for all styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Link to Google Fonts for professional typography -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Electrolize&display=swap">
+    
+    <style>
+        /* Set base font for the entire body */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom CSS for the circuit lines in the logo SVG */
+        .circuit-lines {
+            stroke: #EF4444; /* Vibrant red for the circuit lines */
+            stroke-width: 1;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            opacity: 0.8;
+        }
+
+        /* Animation for the flowing electrons in the logo SVG */
+        .electron {
+            fill: #EF4444;
+            opacity: 0.9;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        /* Keyframes for the pulsing glow effect on the nodes */
+        @keyframes pulse-glow {
+            0%, 100% {
+                transform: scale(0.8);
+                opacity: 0.8;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        /* Custom scrollbar styling for a modern look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1F2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #EF4444; /* Red scrollbar for a pop of color */
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen">
+
+    <!-- Header and Navigation -->
+    <header class="bg-gray-800 p-6 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <!-- SVG Logo placed in the header -->
+                <div class="w-12 h-12">
+                    <svg width="100%" height="100%" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Shield Shape - Traditional War Shield -->
+                        <defs>
+                            <linearGradient id="shieldGradient" x1="50" y1="0" x2="50" y2="100" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#253573"/>
+                                <stop offset="1" stop-color="#111827"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M50 8.33333L10.8333 16.6667V83.3333L50 91.6667L89.1667 83.3333V16.6667L50 8.33333Z" fill="url(#shieldGradient)" stroke="#3B82F6" stroke-width="2"/>
+
+                        <!-- The more complex circuit lines and nodes -->
+                        <path d="M20 50L30 40L45 50L60 40L80 50" class="circuit-lines"/>
+                        <path d="M50 35V65" class="circuit-lines"/>
+                        <path d="M25 60L40 70L55 60L70 70" class="circuit-lines"/>
+                        <path d="M40 30L30 40" class="circuit-lines"/>
+                        <path d="M60 40L70 30" class="circuit-lines"/>
+                        <path d="M50 35L40 30L50 25L60 30L50 35" class="circuit-lines"/>
+                        <circle cx="50" cy="50" r="2" fill="#EF4444" style="animation: pulse-glow 2s infinite;"/>
+                        <circle cx="30" cy="40" r="2" fill="#EF4444" style="animation: pulse-glow 2s infinite 0.5s;"/>
+                        <circle cx="60" cy="40" r="2" fill="#EF4444" style="animation: pulse-glow 2s infinite 1s;"/>
+                        <circle cx="45" cy="50" r="2" fill="#EF4444" style="animation: pulse-glow 2s infinite 1.5s;"/>
+
+                        <!-- The path for the animated electron -->
+                        <path id="flowPath" d="M20 50L30 40L45 50L60 40L80 50L70 30L60 40L50 35V65L40 70L25 60" style="opacity:0;"/>
+                        
+                        <!-- Electron circle that follows the path -->
+                        <circle class="electron" r="1.5">
+                            <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
+                                <mpath xlink:href="#flowPath" />
+                            </animateMotion>
+                        </circle>
+
+                        <!-- Text "ARIF" in the new font -->
+                        <text x="50" y="55" font-family="Electrolize, sans-serif" font-weight="700" font-size="12" text-anchor="middle" fill="#E5E7EB">ARIF</text>
+                        
+                    </svg>
+                </div>
+                <span class="text-xl sm:text-2xl font-bold font-['Electrolize'] text-white tracking-widest">ARIF</span>
+            </div>
+            <nav class="hidden md:flex space-x-8 text-lg font-medium">
+                <a href="#about" class="hover:text-red-500 transition-colors duration-300">About</a>
+                <a href="#skills" class="hover:text-red-500 transition-colors duration-300">Skills</a>
+                <a href="#projects" class="hover:text-red-500 transition-colors duration-300">Projects</a>
+                <a href="#contact" class="hover:text-red-500 transition-colors duration-300">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-20 md:py-32 text-center bg-gray-800 bg-opacity-70">
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight mb-4">
+            Muhammad Arif Zulqurnain
+        </h2>
+        <p class="text-lg md:text-2xl text-red-500 font-light tracking-wide">
+            Cybersecurity Professional
+        </p>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="container mx-auto px-6 py-16">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">About Me</h2>
+            <p class="text-lg text-gray-400 leading-relaxed">
+                I am a dedicated cybersecurity professional with a passion for protecting digital assets and information. My expertise spans across network security, threat analysis, and ethical hacking. I am committed to staying ahead of the curve, constantly learning and adapting to the evolving landscape of cyber threats. This portfolio showcases my skills and the projects I've worked on, demonstrating my capability to secure systems and data against sophisticated attacks.
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="bg-gray-800 bg-opacity-70 py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center text-white">Skills</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="bg-gray-700 p-6 rounded-xl shadow-lg transform transition-transform hover:scale-105">
+                    <h3 class="text-xl font-bold text-white mb-2">Network Security</h3>
+                    <p class="text-gray-400">Firewall configuration, intrusion detection, and network protocol analysis.</p>
+                </div>
+                <div class="bg-gray-700 p-6 rounded-xl shadow-lg transform transition-transform hover:scale-105">
+                    <h3 class="text-xl font-bold text-white mb-2">Threat Analysis</h3>
+                    <p class="text-gray-400">Identifying vulnerabilities and developing strategies to mitigate risks.</p>
+                </div>
+                <div class="bg-gray-700 p-6 rounded-xl shadow-lg transform transition-transform hover:scale-105">
+                    <h3 class="text-xl font-bold text-white mb-2">Ethical Hacking</h3>
+                    <p class="text-gray-400">Conducting penetration testing to find and fix security flaws.</p>
+                </div>
+                <div class="bg-gray-700 p-6 rounded-xl shadow-lg transform transition-transform hover:scale-105">
+                    <h3 class="text-xl font-bold text-white mb-2">Cryptography</h3>
+                    <p class="text-gray-400">Understanding and implementing secure communication methods.</p>
+                </div>
+                <div class="bg-gray-700 p-6 rounded-xl shadow-lg transform transition-transform hover:scale-105">
+                    <h3 class="text-xl font-bold text-white mb-2">Incident Response</h3>
+                    <p class="text-gray-400">Responding to and recovering from security breaches and incidents.</p>
+                </div>
+                <div class="bg-gray-700 p-6 rounded-xl shadow-lg transform transition-transform hover:scale-105">
+                    <h3 class="text-xl font-bold text-white mb-2">Cloud Security</h3>
+                    <p class="text-gray-400">Securing cloud environments like AWS, Azure, and Google Cloud.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="container mx-auto px-6 py-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center text-white">Projects</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Project Card 1 -->
+            <div class="bg-gray-800 p-6 rounded-xl shadow-lg transform transition-transform hover:scale-105">
+                <h3 class="text-xl font-bold text-white mb-2">Project Name 1</h3>
+                <p class="text-gray-400 text-sm mb-4">A brief description of the project and your role in it.</p>
+                <a href="#" class="inline-block px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-500 transition-colors duration-300">View Project</a>
+            </div>
+            <!-- Project Card 2 -->
+            <div class="bg-gray-800 p-6 rounded-xl shadow-lg transform transition-transform hover:scale-105">
+                <h3 class="text-xl font-bold text-white mb-2">Project Name 2</h3>
+                <p class="text-gray-400 text-sm mb-4">A brief description of the project and your role in it.</p>
+                <a href="#" class="inline-block px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-500 transition-colors duration-300">View Project</a>
+            </div>
+            <!-- Project Card 3 -->
+            <div class="bg-gray-800 p-6 rounded-xl shadow-lg transform transition-transform hover:scale-105">
+                <h3 class="text-xl font-bold text-white mb-2">Project Name 3</h3>
+                <p class="text-gray-400 text-sm mb-4">A brief description of the project and your role in it.</p>
+                <a href="#" class="inline-block px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-500 transition-colors duration-300">View Project</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-gray-800 bg-opacity-70 py-16">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">Get in Touch</h2>
+            <p class="text-lg text-gray-400 mb-6">
+                Feel free to connect with me to discuss cybersecurity, collaborations, or job opportunities.
+            </p>
+            <div class="flex flex-col items-center space-y-4">
+                <a href="mailto:your.email@example.com" class="bg-red-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-red-500 transition-colors duration-300">Email Me</a>
+                <!-- Add links to LinkedIn, GitHub, etc. here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-center py-6">
+        <p class="text-sm text-gray-500">&copy; 2024 Muhammad Arif Zulqurnain. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
